@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172b4d">
+  <title>آموزینو پلاس | کلاس آنلاین</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">آ</span><span>آموزینو <b>پلاس</b></span></a>
+    <div class="top-actions"><span class="live-dot"></span><span>فضای یادگیری آنلاین</span></div>
+  </header>
+
+  <main>
+    <section id="joinView" class="join-card">
+      <div class="eyebrow">یادگیری، گفتگو، پیشرفت</div>
+      <h1>به کلاس آنلاین خودت خوش آمدی</h1>
+      <p class="muted">برای ورود، مشخصات کلاس را وارد کن.</p>
+      <form id="joinForm">
+        <label>نام نمایشی<input id="displayName" maxlength="40" placeholder="مثلاً سارا احمدی" required></label>
+        <label>نقش شما<select id="role"><option value="student">دانش‌آموز</option><option value="teacher">معلم</option></select></label>
+        <label>کد کلاس<input id="roomCode" maxlength="32" placeholder="مثلاً math-101" required></label>
+        <button class="primary wide" type="submit">ورود به کلاس <span>←</span></button>
+      </form>
+      <div class="privacy-note">برای تماس تصویری، مرورگر اجازه دسترسی به دوربین و میکروفون را می‌پرسد.</div>
+    </section>
+
+    <section id="classView" class="class-layout hidden">
+      <div class="class-heading">
+        <div><div class="eyebrow">کلاس آنلاین</div><h1 id="classTitle">کلاس</h1><p class="muted"><span id="roleLabel"></span> · <span id="participantCount">۱</span> نفر حاضر</p></div>
+        <button id="leaveBtn" class="outline">خروج از کلاس</button>
+      </div>
+      <div class="workspace">
+        <section class="video-panel">
+          <div class="panel-head"><div><strong>جلسه زنده</strong><span class="muted small">صدا و تصویر هم‌کلاسی‌ها</span></div><span class="secure-label">اتصال همتا‌به‌همتا</span></div>
+          <div id="videoGrid" class="video-grid">
+            <div class="video-tile local-tile"><video id="localVideo" autoplay playsinline muted></video><span class="video-name">شما</span></div>
+          </div>
+          <div class="media-controls">
+            <button id="micBtn" class="control" title="میکروفون">🎙️ <span>میکروفون</span></button>
+            <button id="cameraBtn" class="control" title="دوربین">📷 <span>دوربین</span></button>
+            <button id="shareBtn" class="control" title="اشتراک‌گذاری صفحه">▣ <span>اشتراک صفحه</span></button>
+          </div>
+          <p id="mediaStatus" class="media-status">برای شروع تماس، میکروفون یا دوربین را روشن کن.</p>
+        </section>
+
+        <aside class="chat-panel">
+          <div class="panel-head"><div><strong>گفتگوی کلاس</strong><span class="muted small">پیام‌ها برای اعضای همین کلاس</span></div><span class="chat-icon">☰</span></div>
+          <div id="messages" class="messages"><div class="empty-chat">هنوز پیامی ارسال نشده.<br>گفتگو را شروع کن!</div></div>
+          <form id="chatForm" class="chat-form"><input id="chatInput" maxlength="1000" placeholder="پیامت را بنویس..." autocomplete="off"><button class="send-btn" aria-label="ارسال">➤</button></form>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <footer>آموزینو پلاس <span>·</span> بستری برای یادگیری بهتر</footer>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
